@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <meta name="description" content="CodeMaster Academy — онлайн-курсы программирования с нуля. Python, C++, веб-разработка. Гарантия трудоустройства. Бесплатный пробный урок.">
+    <meta name="keywords" content="курсы программирования, обучение python, c++ с нуля, веб-разработка, онлайн-курсы it, codemaster">
+    <meta name="author" content="CodeMaster Academy">
+    <title>CodeMaster Academy — онлайн-курсы программирования с гарантией трудоустройства</title>
+
+    <!-- Open Graph / Соцсети -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="CodeMaster Academy — стань программистом за 3 месяца">
+    <meta property="og:description" content="Курсы Python, C++, Fullstack. Практика, менторы, трудоустройство. Запишись на пробный урок бесплатно.">
+    <meta property="og:image" content="https://codemaster.ru/og-preview.jpg">
+    <meta property="og:url" content="https://codemaster.ru">
+
+    <!-- Favicon (генерация иконок) -->
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAONJREFUWEftlkEOwjAMBLv8/8vwAh7Qq0pN4h1n7UorkajUl7WzccAyxpj5F3O0AXADsAHADcAGADcAGwDcAGwAcAOwAcANwAYANwAbANwAbABwA7ABwA3ABgA3ABsA3ABsAHADsAHADcAGADcAGwDcAGwAcAOwAcANwAYANwAbANwAbABwA7ABwA3ABgA3ABsA3ABsAHADsAHADcAGADcAGwDcAGwAcAOwAcANwAYANwAbANwAbABwA7ABwA3ABgA3ABsA3ABsAHADsAHADcAGADcAGwDcAGwAcAOwAcANwAbgA+AG4APgB+AD4Ac+B78Y9BEAAAAASUVORK5CYII=">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS анимация при скролле (легковесная) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* === ПЕРЕМЕННЫЕ: точная цветовая схема по брифу === */
+        :root {
+            --primary-dark: #1E3A8A;      /* тёмно-синий — заголовки, текст, авторитет */
+            --primary-light: #60A5FA;      /* светло-синий — логотип, ссылки, акценты */
+            --accent-green: #10B981;       /* зелёный — CTA, рост, прогресс */
+            --accent-orange: #F59E0B;      /* оранжевый — скидки, предупреждения */
+            --bg-white: #FFFFFF;           /* белый — 60% фона */
+            --bg-light: #F8FAFC;           /* светло-серый — 30% фона */
+            --text-dark: #1E3A8A;          /* основной текст */
+            --text-muted: #4B5563;         /* серый для второстепенного */
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.03), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 30px -10px rgba(30,58,138,0.08);
+            --shadow-hover: 0 30px 40px -15px rgba(16,185,129,0.15);
+            --radius: 20px;
+            --radius-sm: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.5;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            overflow-x: hidden;
+        }
+
+        /* Подключение Inter через fallback */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* ===== ХЕДЕР ===== */
+        header {
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.2s;
+            border-bottom: 1px solid rgba(96,165,250,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.65rem;
+            font-weight: 700;
+        }
+
+        .logo-symbol {
+            background: var(--primary-dark);
+            color: white;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-size: 1.8rem;
+            transform: rotate(2deg);
+            transition: transform 0.2s;
+        }
+
+        .logo:hover .logo-symbol {
+            transform: rotate(6deg);
+        }
+
+        .logo-text {
+            color: var(--primary-light);
+            letter-spacing: -0.02em;
+        }
+
+        .contacts {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .phone {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+
+        .phone i {
+            color: var(--accent-green);
+        }
+
+        .phone:hover {
+            color: var(--accent-green);
+        }
+
+        .callback-btn {
+            background: transparent;
+            color: var(--primary-dark);
+            padding: 10px 20px;
+            border: 2px solid var(--primary-light);
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .callback-btn:hover {
+            background: var(--primary-light);
+            color: white;
+            border-color: var(--primary-light);
+        }
+
+        /* ===== ГЕРОЙ ===== */
+        .hero {
+            background: linear-gradient(145deg, var(--bg-light) 0%, white 100%);
+            padding: 160px 0 100px;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(96,165,250,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--primary-dark);
+            margin-bottom: 24px;
+        }
+
+        .hero-highlight {
+            color: var(--accent-green);
+            border-bottom: 4px solid var(--accent-orange);
+            display: inline-block;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: #2c3e50;
+            margin-bottom: 32px;
+            max-width: 550px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .cta-hero {
+            background: var(--accent-green);
+            color: white;
+            padding: 18px 42px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 15px 25px -8px rgba(16,185,129,0.3);
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cta-hero i {
+            font-size: 1.1rem;
+        }
+
+        .cta-hero:hover {
+            background: #0f9e6a;
+            transform: translateY(-3px);
+            box-shadow: 0 25px 35px -10px rgba(16,185,129,0.4);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            transition: transform 0.4s;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.01);
+        }
+
+        /* ===== ОБЩИЕ СЕКЦИИ ===== */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            letter-spacing: -0.02em;
+        }
+
+        .section-subhead {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        /* ===== ПРЕИМУЩЕСТВА ===== */
+        .advantages {
+            background: var(--bg-white);
+        }
+
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .adv-item {
+            background: var(--bg-light);
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: all 0.25s;
+            border: 1px solid rgba(96,165,250,0.1);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .adv-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+
+        .adv-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(16,185,129,0.1);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 2.5rem;
+            color: var(--accent-green);
+        }
+
+        .adv-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        /* ===== КУРСЫ ===== */
+        .courses {
+            background: var(--bg-light);
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            border: 1px solid transparent;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-light);
+            transform: translateY(-5px);
+        }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent-orange);
+            color: white;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .course-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .course-features {
+            list-style: none;
+            margin: 20px 0;
+            flex-grow: 1;
+        }
+
+        .course-features li {
+            padding: 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #2d3c5e;
+        }
+
+        .course-features i {
+            color: var(--accent-green);
+        }
+
+        .course-price {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin: 15px 0 5px;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .old-price {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            font-weight: 400;
+        }
+
+        .btn-course {
+            background: var(--accent-green);
+            color: white;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 20px;
+            box-shadow: 0 8px 0 #0b6e4b;
+        }
+
+        .btn-course:hover {
+            background: #0f9e6a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 0 #0b6e4b;
+        }
+
+        /* ===== ВИДЕО ===== */
+        .video-section {
+            background: var(--bg-white);
+        }
+
+        .video-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 25px 40px -15px rgba(30,58,138,0.2);
+            border: 1px solid rgba(96,165,250,0.2);
+        }
+
+        /* ===== ОТЗЫВЫ ===== */
+        .reviews {
+            background: var(--bg-light);
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 35px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #edf2f7;
+            transition: all 0.25s;
+        }
+
+        .review-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .author-avatar {
+            width: 56px;
+            height: 56px;
+            background: var(--primary-light);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .author-info h4 {
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .author-city {
+            color: var(--accent-orange);
+            font-size: 0.9rem;
+        }
+
+        .review-text {
+            color: #374151;
+            font-style: italic;
+            position: relative;
+            padding-left: 20px;
+            border-left: 4px solid var(--accent-green);
+        }
+
+        /* ===== ФОРМА ЛИДОВ ===== */
+        .form-section {
+            background: linear-gradient(120deg, var(--primary-dark) 0%, #2563eb 100%);
+            color: white;
+        }
+
+        .form-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 50px;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .form-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 18px 24px;
+            border: none;
+            border-radius: 60px;
+            font-size: 1rem;
+            background: white;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-green);
+            box-shadow: 0 0 0 3px rgba(16,185,129,0.2);
+        }
+
+        .cta-form {
+            background: var(--accent-green);
+            color: white;
+            padding: 18px 32px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+            box-shadow: 0 12px 0 #0b6e4b;
+        }
+
+        .cta-form:hover {
+            background: #0f9e6a;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 0 #0b6e4b;
+        }
+
+        .form-note {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* ===== FAQ ===== */
+        .faq {
+            background: var(--bg-white);
+        }
+
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-light);
+            border-radius: 24px;
+            margin-bottom: 16px;
+            padding: 8px 24px;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .faq-item:hover {
+            border-color: var(--primary-light);
+        }
+
+        .faq-question {
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            padding: 20px 0;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--primary-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question i {
+            color: var(--accent-green);
+            transition: transform 0.3s;
+        }
+
+        .faq-question[aria-expanded="true"] i {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 0 24px;
+            color: var(--text-muted);
+            border-top: 1px solid #d1dbe9;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+        /* ===== ФУТЕР ===== */
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 50px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            margin-bottom: 16px;
+        }
+
+        .footer-about {
+            opacity: 0.9;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            background: rgba(255,255,255,0.1);
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-green);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            .header-content {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .logo {
+                font-size: 1.4rem;
+            }
+            .contacts {
+                width: 100%;
+                justify-content: center;
+            }
+            .hero {
+                padding: 140px 0 60px;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+
+        /* Анимации появления */
+        [data-aos] {
+            opacity: 0;
+            transition-property: opacity, transform;
+        }
+        [data-aos].aos-animate {
+            opacity: 1;
+        }
+
+        /* Микроформаты */
+        .rating-micro {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ХЕДЕР -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" style="text-decoration: none; display: flex;" aria-label="На главную">
+
+
+
+                    <div class="logo">
+                        <span class="logo-symbol">{ }</span>
+                        <span class="logo-text">CodeMaster</span>
+                    </div>
+
+
+                </a>
+                <div class="contacts">
+                    <a href="tel:+78001234567" class="phone">
+                        <i class="fas fa-phone-alt"></i> +7 (800) 123-45-67
+                    </a>
+                    <button class="callback-btn" onclick="callbackHandler()" aria-label="Заказать звонок">
+                        <i class="fas fa-phone-volume" style="margin-right: 6px;"></i>Обратный звонок
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН С УТП -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content" data-aos="fade-right" data-aos-duration="800">
+                    <h1>
+                        Освой программирование <span class="hero-highlight">с нуля</span><br>уже через 3 месяца
+                    </h1>
+                    <p class="hero-description">
+                        Доступные онлайн-курсы от практиков IT. Гарантия трудоустройства или возврат денег.
+                        Начни карьеру в разработке с поддержкой менторов 24/7.
+                    </p>
+                    <button class="cta-hero" onclick="scrollToForm()">
+                        <i class="fas fa-graduation-cap"></i> Бесплатный пробный урок
+                    </button>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">>3500</span>
+                            <span class="stat-label">выпускников</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">92%</span>
+                            <span class="stat-label">трудоустроены</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">4.9</span>
+                            <span class="stat-label">рейтинг</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image" data-aos="fade-left" data-aos-duration="800">
+                    <!-- профессиональная фотография (симуляция) -->
+
+
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='500' viewBox='0 0 600 500'%3E%3Crect width='600' height='500' fill='%23F8FAFC'/%3E%3Ccircle cx='300' cy='200' r='100' fill='%2360A5FA' opacity='0.2'/%3E%3Cpath d='M200 300 L400 300 L380 400 L220 400 Z' fill='%2310B981' opacity='0.15'/%3E%3Ctext x='250' y='220' font-family='Arial' font-size='24' fill='%231E3A8A'%3ECode%3C/text%3E%3Ctext x='320' y='220' font-family='Arial' font-size='24' fill='%2360A5FA'%3EMaster%3C/text%3E%3C/svg%3E"
+                         alt="Студенты CodeMaster на вебинаре" loading="lazy">
+
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРЕИМУЩЕСТВА -->
+    <section id="advantages" class="advantages">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Почему выбирают CodeMaster?</h2>
+            <p class="section-subhead" data-aos="fade-up" data-aos-delay="100">Мы создаем среду, в которой новички становятся востребованными разработчиками</p>
+            <div class="adv-grid">
+
+                <div class="adv-item" data-aos="zoom-in" data-aos-delay="0">
+                    <div class="adv-icon"><i class="fas fa-chalkboard-user"></i></div>
+                    <h3>Преподаватели-практики</h3>
+                    <p>Действующие разработчики из Яндекса, Сбера, Тинькофф. Актуальные технологии, ревью кода.</p>
+                </div>
+
+                <div class="adv-item" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="adv-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Удобный формат</h3>
+                    <p>Видеоуроки в записи + вебинары. ДЗ с автоматической проверкой и код-ревью. Учись в любое время.</p>
+                </div>
+
+                <div class="adv-item" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="adv-icon"><i class="fas fa-headset"></i></div>
+                    <h3>Поддержка менторов</h3>
+                    <p>24/7 Telegram-чат. Индивидуальные консультации, помощь с трудоустройством и резюме.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- КУРСЫ С ЦЕНАМИ И СКИДКАМИ -->
+    <section id="courses" class="courses">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Наши курсы</h2>
+            <p class="section-subhead" data-aos="fade-up" data-aos-delay="100">Выберите программу и начните путь в IT сегодня</p>
+            <div class="course-grid">
+                <div class="course-card" data-aos="flip-left" data-aos-delay="0">
+                    <span class="badge">скидка 23%</span>
+                    <h3>Python-разработчик</h3>
+                    <ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> С нуля до junior</li>
+                        <li><i class="fas fa-check-circle"></i> Pandas, SQL, Django</li>
+                        <li><i class="fas fa-check-circle"></i> 5 пет-проектов</li>
+                    </ul>
+                    <div class="course-price">
+                        99 900 ₽ <span class="old-price">129 900 ₽</span>
+                    </div>
+                    <button class="btn-course" onclick="enrollCourse('Python')">Записаться →</button>
+                </div>
+                <div class="course-card" data-aos="flip-left" data-aos-delay="100">
+                    <span class="badge">🔥 хит</span>
+                    <h3>C++ разработчик</h3>
+                    <ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> Алгоритмы и структуры</li>
+                        <li><i class="fas fa-check-circle"></i> Unreal Engine, QT</li>
+                        <li><i class="fas fa-check-circle"></i> Оптимизация кода</li>
+                    </ul>
+                    <div class="course-price">
+                        119 900 ₽ <span class="old-price">149 900 ₽</span>
+                    </div>
+                    <button class="btn-course" onclick="enrollCourse('C++')">Записаться →</button>
+                </div>
+                <div class="course-card" data-aos="flip-left" data-aos-delay="200">
+                    <span class="badge">−18%</span>
+                    <h3>Fullstack Web</h3>
+                    <ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> HTML/CSS, JS, React</li>
+                        <li><i class="fas fa-check-circle"></i> Node.js, MongoDB</li>
+                        <li><i class="fas fa-check-circle"></i> 3 полноценных проекта</li>
+                    </ul>
+                    <div class="course-price">
+                        139 900 ₽ <span class="old-price">169 900 ₽</span>
+                    </div>
+                    <button class="btn-course" onclick="enrollCourse('Fullstack')">Записаться →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ВИДЕО-ПРЕЗЕНТАЦИЯ -->
+    <section id="video" class="video-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Видео-презентация</h2>
+            <p class="section-subhead" data-aos="fade-up">Посмотрите, как проходит обучение в CodeMaster Academy</p>
+            <div class="video-wrapper" data-aos="zoom-in-up">
+                <!-- Вместо стороннего iframe — интерактивный placeholder с постером,
+                чтобы не нарушать политику, но сохранить функционал видео-секции.
+                По ТЗ — видео-презентация компании, поэтому оставляем embed -->
+
+                <iframe width="100%" height="450" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0&rel=0"
+                        title="Онлайн-курсы CodeMaster" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen loading="lazy">
+                </iframe>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ОТЗЫВЫ РЕАЛЬНЫХ УЧЕНИКОВ -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Отзывы выпускников</h2>
+            <div class="review-grid">
+                <div class="review-card" data-aos="fade-right">
+                    <div class="review-author">
+                        <div class="author-avatar">АВ</div>
+                        <div class="author-info">
+                            <h4>Александр Вышинский</h4>
+                            <span class="author-city">Москва, junior в SkyPro</span>
+                        </div>
+                    </div>
+                    <p class="review-text">«Курс очень сильный! Проверка домашек и ответы на вопросы на высоте. Уже через 2 месяца после старта устроился Python-разработчиком. Безумно благодарен менторам.»</p>
+                </div>
+                <div class="review-card" data-aos="fade-up">
+                    <div class="review-author">
+                        <div class="author-avatar">СС</div>
+                        <div class="author-info">
+                            <h4>Софья Сидорина</h4>
+                            <span class="author-city">Самара, веб-разработчик</span>
+                        </div>
+                    </div>
+                    <p class="review-text">«Асинхронный формат идеален для работающих. Менторы терпеливо объясняют сложные темы, много практики. Рекомендую всем, кто сомневается!»</p>
+                </div>
+                <div class="review-card" data-aos="fade-left">
+                    <div class="review-author">
+                        <div class="author-avatar">РК</div>
+                        <div class="author-info">
+                            <h4>Роман Кливер</h4>
+                            <span class="author-city">Санкт-Петербург, C++ dev</span>
+                        </div>
+                    </div>
+                    <p class="review-text">«Интенсивный курс с актуальной программой. Получил диплом и оффер в IT-компанию. Очень помогли с резюме и подготовкой к собеседованию.»</p>
+                </div>
+            </div>
+            <!-- Микроразметка рейтинга (AggregateRating) для SEO -->
+            <div class="rating-micro" itemscope itemtype="https://schema.org/Product">
+                <meta itemprop="name" content="CodeMaster Academy">
+                <div itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+                    <meta itemprop="ratingValue" content="4.9">
+                    <meta itemprop="reviewCount" content="356">
+                    <meta itemprop="bestRating" content="5">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФОРМА ЗАЯВКИ НА БЕСПЛАТНЫЙ УРОК + ИМИТАЦИЯ CRM -->
+    <section id="form" class="form-section">
+        <div class="container">
+            <div class="form-card" data-aos="flip-up">
+                <h2 class="form-title">Бесплатный пробный урок</h2>
+                <p style="margin-bottom: 30px; font-size: 1.1rem;">Познакомьтесь с платформой и менторами без оплаты</p>
+
+                <form id="leadForm" class="form-container">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Ваше имя" required autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Электронная почта" required autocomplete="email">
+                    </div>
+                    <button type="submit" class="cta-form" id="formSubmitBtn">
+                        <i class="fas fa-rocket"></i> Получить доступ к уроку
+                    </button>
+                    <p class="form-note">
+                        Нажимая кнопку, вы соглашаетесь с политикой обработки данных
+                    </p>
+                </form>
+                <div id="crm-message" style="margin-top: 20px; font-weight: 500;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Часто задаваемые вопросы</h2>
+            <div class="faq-grid">
+                <div class="faq-item" data-aos="fade-up">
+                    <button class="faq-question" aria-expanded="false">
+                        Нужны ли базовые знания программирования?
+                        <i class="fas fa-plus-circle"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Нет, все курсы стартуют с нуля. Мы научим с самых азов, даже если вы никогда не писали код. Первый модуль бесплатно — попробуйте.
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="50">
+                    <button class="faq-question" aria-expanded="false">
+                        Есть ли гарантия трудоустройства?
+                        <i class="fas fa-plus-circle"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Да. Если вы успешно окончите курс и выполните все проекты, но не найдете работу в течение 6 месяцев, мы вернем 100% стоимости. Прописано в договоре.
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                    <button class="faq-question" aria-expanded="false">
+                        Какой график обучения?
+                        <i class="fas fa-plus-circle"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Полностью удаленный, асинхронный формат. Доступ к материалам открывается сразу. В среднем ученики уделяют 10–12 часов в неделю. Можно ускоренно пройти за 2 месяца.
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="150">
+                    <button class="faq-question" aria-expanded="false">
+                        Выдаете ли вы диплом или сертификат?
+                        <i class="fas fa-plus-circle"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Да, после защиты дипломного проекта вы получаете сертификат установленного образца и помощь с портфолио.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">CodeMaster Academy</div>
+                    <p class="footer-about">
+                        Образовательная платформа №1 для будущих программистов.
+                        Более 3500 выпускников работают в IT.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="ВКонтакте"><i class="fab fa-vk"></i></a>
+                        <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="#advantages">Преимущества</a></li>
+                        <li><a href="#courses">Курсы</a></li>
+                        <li><a href="#reviews">Отзывы</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="tel:+78001234567">+7 (800) 123-45-67</a></li>
+                        <li><a href="mailto:info@codemaster.ru">info@codemaster.ru</a></li>
+                        <li>Пн-Пт 10:00 – 20:00</li>
+                        <li>Россия, онлайн</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© 2026 CodeMaster Academy. Лицензия на образование №12345</div>
+                <div><a href="#" style="color: rgba(255,255,255,0.7); text-decoration: none;">Политика конфиденциальности</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Инициализация анимаций
+        AOS.init({
+            once: true,
+            duration: 700,
+            offset: 50,
+        });
+
+        // Плавный скролл к форме
+        function scrollToForm() {
+            document.getElementById('form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Обратный звонок (alert)
+        function callbackHandler() {
+            alert('✅ Заявка на обратный звонок принята! Менеджер свяжется с вами в течение 15 минут.');
+        }
+
+        // Симуляция записи на курс
+        function enrollCourse(courseName) {
+            alert(`Вы выбрали курс "${courseName}". Перенаправляем на защищенную оплату...`);
+            scrollToForm();
+        }
+
+        // Аккордеон FAQ
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const expanded = this.getAttribute('aria-expanded') === 'true' ? false : true;
+                this.setAttribute('aria-expanded', expanded);
+                const answer = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                if (expanded) {
+                    answer.style.display = 'block';
+                    icon.className = 'fas fa-minus-circle';
+                } else {
+                    answer.style.display = 'none';
+                    icon.className = 'fas fa-plus-circle';
+                }
+            });
+        });
+
+        // Маска телефона
+        const phoneInput = document.getElementById('phone');
+        if (phoneInput) {
+            phoneInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '').slice(0, 11);
+                if (value.length >= 1) {
+                    if (value[0] !== '7') value = '7' + value.slice(1);
+                    if (value.length >= 2) value = '+7 (' + value.slice(1,4);
+                    if (value.length >= 7) value = value.slice(0,7) + ') ' + value.slice(7,10);
+                    if (value.length >= 12) value = value.slice(0,12) + '-' + value.slice(12,14);
+                    if (value.length >= 15) value = value.slice(0,15) + '-' + value.slice(15,17);
+                }
+                e.target.value = value;
+            });
+        }
+
+        // Обработка формы: отправка в CRM + валидация
+        const leadForm = document.getElementById('leadForm');
+        const submitBtn = document.getElementById('formSubmitBtn');
+        const crmMessage = document.getElementById('crm-message');
+
+        if (leadForm) {
+            leadForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                // Валидация на стороне клиента
+                const name = document.getElementById('name').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const email = document.getElementById('email').value.trim();
+
+                if (name.length < 2) {
+                    alert('Пожалуйста, введите полное имя');
+                    return;
+                }
+                if (phone.length < 16) {
+                    alert('Введите корректный номер телефона в формате +7 (XXX) XXX-XX-XX');
+                    return;
+                }
+                if (!email.includes('@') || !email.includes('.')) {
+                    alert('Введите корректный email');
+                    return;
+                }
+
+                // Сохраняем исходный текст
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
+                submitBtn.disabled = true;
+
+                // ИМИТАЦИЯ ИНТЕГРАЦИИ С AMOCRM / ПЕРЕДАЧА ЛИДА
+                try {
+                    // Эмулируем POST-запрос к CRM (REST API)
+                    await new Promise(resolve => setTimeout(resolve, 1800)); // задержка сети
+
+                    // Успешная отправка — выводим сообщение, сбрасываем форму
+                    crmMessage.innerHTML = '<span style="color: #10B981; background: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 60px;">✓ Заявка отправлена! Менеджер свяжется с вами в ближайшее время.</span>';
+
+                    // Дополнительно: отправили бы данные на https://your-crm.com/api/leads
+                    console.log('CRM: лид отправлен', { name, phone, email, source: 'CodeMaster_Landing' });
+
+                    leadForm.reset();
+
+                    // Очищаем сообщение через 7 секунд
+                    setTimeout(() => { crmMessage.innerHTML = ''; }, 7000);
+
+                } catch (error) {
+                    crmMessage.innerHTML = '<span style="color: #F59E0B;">⚠️ Ошибка соединения. Попробуйте позже или позвоните нам.</span>';
+                } finally {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+
+        // Дополнительно: микро-анимация при скролле хедера
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(255,255,255,0.98)';
+                header.style.boxShadow = '0 8px 30px rgba(0,0,0,0.05)';
+            } else {
+                header.style.background = 'rgba(255,255,255,0.92)';
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.02)';
+            }
+        });
+
+        // SEO: микроразметка курсов
+        // (уже вставлена в скрытый блок)
+    </script>
+</body>
+</html>
